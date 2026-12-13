@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Core student or admin user account record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "educationLevel": { "type": "string", "enum": ["School", "Undergraduate", "Postgraduate", "Other"] },
+        "interests": { "type": "array", "description": "Selected interest tags (max 15)." },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "educationLevel", "interests", "role", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Extended student profile with education context and privacy preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ageGroup": { "type": "string", "enum": ["Under 13", "13-17", "18-22", "23+"] },
+        "classOrYear": { "type": "string", "maxLength": 80 },
+        "branch": { "type": "string", "maxLength": 120 },
+        "country": { "type": "string", "maxLength": 80 },
+        "minorConsentAccepted": { "type": "boolean" },
+        "guardianEmail": { "type": "string", "maxLength": 180 },
+        "openToTeamMatch": { "type": "boolean" },
+        "bio": { "type": "string", "maxLength": 800 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "ageGroup", "classOrYear", "branch", "country", "minorConsentAccepted", "openToTeamMatch", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized platform administrator record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 180 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Admin-managed knowledge assessment definition.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "enum": ["Logical Thinking", "Mathematics", "Science", "Technology", "Critical Thinking", "Analytical Thinking"] },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "educationLevels": { "type": "array" },
+        "description": { "type": "string", "maxLength": 1000 },
+        "durationMinutes": { "type": "number" },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "difficulty", "educationLevels", "description", "durationMinutes", "questions", "createdAt", "updatedAt"]
+    },
+    "AssessmentAttempt": {
+      "title": "AssessmentAttempt",
+      "description": "Student attempt and objective score for a knowledge assessment.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "assessmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "assessmentTitle": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 80 },
+        "difficulty": { "type": "string", "maxLength": 40 },
+        "skillDimension": { "type": "string", "maxLength": 80 },
+        "answers": { "type": "object" },
+        "score": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "assessmentId", "assessmentTitle", "category", "difficulty", "skillDimension", "answers", "score", "correctCount", "totalQuestions", "durationSeconds", "completedAt"]
+    },
+    "PracticalChallenge": {
+      "title": "PracticalChallenge",
+      "description": "Admin-managed practical challenge definition.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "enum": ["Logical Problem Solving", "Creative Thinking", "Technical Skills", "Communication", "Real-World Problem Solving"] },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "description": { "type": "string", "maxLength": 1500 },
+        "instructions": { "type": "string", "maxLength": 3000 },
+        "expectedOutput": { "type": "string", "maxLength": 1000 },
+        "timeEstimate": { "type": "string", "maxLength": 60 },
+        "primarySkill": { "type": "string", "maxLength": 60 },
+        "rubric": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "difficulty", "description", "instructions", "expectedOutput", "timeEstimate", "primarySkill", "rubric", "createdAt", "updatedAt"]
+    },
+    "ChallengeSubmission": {
+      "title": "ChallengeSubmission",
+      "description": "Student submission and AI evaluation for a practical challenge.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "challengeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "challengeTitle": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 80 },
+        "primarySkill": { "type": "string", "maxLength": 60 },
+        "answer": { "type": "string", "maxLength": 15000 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "attachmentUrl": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Draft", "Submitted", "Under Evaluation", "Evaluated"] },
+        "evaluation": { "type": "object" },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "challengeId", "challengeTitle", "category", "primarySkill", "answer", "status", "submittedAt", "updatedAt"]
+    },
+    "ProjectSubmission": {
+      "title": "ProjectSubmission",
+      "description": "Student project submission (existing or guided mini-project) with AI evaluation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mode": { "type": "string", "enum": ["existing", "guided"] },
+        "guidedProjectId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 8000 },
+        "problemStatement": { "type": "string", "maxLength": 4000 },
+        "technologies": { "type": "array" },
+        "githubUrl": { "type": "string", "maxLength": 500 },
+        "contribution": { "type": "string", "maxLength": 3000 },
+        "challengesFaced": { "type": "string", "maxLength": 3000 },
+        "fileUrls": { "type": "array" },
+        "status": { "type": "string", "enum": ["Draft", "Submitted", "Under Evaluation", "Evaluated"] },
+        "evaluation": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "mode", "title", "description", "technologies", "status", "createdAt", "updatedAt"]
+    },
+    "SkillProfile": {
+      "title": "SkillProfile",
+      "description": "Aggregated six-dimensional skill profile for a student.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "skills": { "type": "object" },
+        "overallSummary": { "type": "string", "maxLength": 2000 },
+        "evidenceCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "skills", "overallSummary", "evidenceCount", "updatedAt"]
+    },
+    "LearningRoadmap": {
+      "title": "LearningRoadmap",
+      "description": "Personalized AI-generated learning roadmap and milestone progress.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recommendations": { "type": "array" },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "recommendations", "summary", "updatedAt"]
+    },
+    "Opportunity": {
+      "title": "Opportunity",
+      "description": "Hackathon, competition, internship, or learning program opportunity.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "enum": ["Hackathon", "Competition", "Learning Program", "Internship", "Team Collaboration"] },
+        "organization": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "eligibility": { "type": "string", "maxLength": 500 },
+        "requiredSkills": { "type": "array" },
+        "educationLevels": { "type": "array" },
+        "sourceUrl": { "type": "string", "maxLength": 500 },
+        "verifiedStatus": { "type": "string", "enum": ["Sample", "Verified"] },
+        "deadlineLabel": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "organization", "description", "eligibility", "requiredSkills", "educationLevels", "sourceUrl", "verifiedStatus", "createdAt", "updatedAt"]
+    },
+    "TeamOptIn": {
+      "title": "TeamOptIn",
+      "description": "Opt-in anonymized collaboration card without PII for student team matching.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "educationLevel": { "type": "string", "maxLength": 40 },
+        "topSkills": { "type": "array" },
+        "interests": { "type": "array" },
+        "lookingFor": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "displayLabel", "educationLevel", "topSkills", "interests", "lookingFor", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private student and admin account documents."
+    },
+    "/studentProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Private student education and privacy profile."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Admin role membership records."
+    },
+    "/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/Assessment" },
+      "description": "Platform knowledge assessments managed by admins."
+    },
+    "/assessmentAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/AssessmentAttempt" },
+      "description": "Student assessment attempts and scores."
+    },
+    "/challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/PracticalChallenge" },
+      "description": "Practical skill challenges managed by admins."
+    },
+    "/challengeSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/ChallengeSubmission" },
+      "description": "Student practical challenge submissions and AI evaluations."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectSubmission" },
+      "description": "Student project submissions and AI evaluations."
+    },
+    "/skillProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/SkillProfile" },
+      "description": "Aggregated 6-dimensional skill profiles per student."
+    },
+    "/learningRoadmaps/{userId}": {
+      "schema": { "$ref": "#/entities/LearningRoadmap" },
+      "description": "Personalized learning roadmaps per student."
+    },
+    "/opportunities/{opportunityId}": {
+      "schema": { "$ref": "#/entities/Opportunity" },
+      "description": "Sample and verified opportunities managed by admins."
+    },
+    "/teamOptIns/{userId}": {
+      "schema": { "$ref": "#/entities/TeamOptIn" },
+      "description": "Opt-in PII-free collaboration cards for team matching."
+    }
+  }
+}

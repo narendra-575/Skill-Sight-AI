@@ -1,0 +1,8 @@
+{
+  "name": "SkillSight AI",
+  "description": "AI-powered student skill discovery and development platform evaluating knowledge assessments, practical challenges, and real-world projects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
