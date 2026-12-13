@@ -2,19 +2,22 @@
 <img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
 </div>
 
-# Run and deploy your AI Studio app
+# 🚀 SkillSight AI – Discover the Hidden Talent
 
-This contains everything you need to run your app locally.
+**SkillSight AI** is an AI-powered platform designed to help students discover, evaluate, and develop their hidden abilities beyond academic marks, degrees, and certificates.
 
-View your app in AI Studio: https://ai.studio/apps/840fdf61-4a90-4105-87ad-7c1a4274bf5c
+We believe every student has unique potential. Our platform uses AI-powered assessments, practical challenges, and project-based evaluation to identify individual strengths and provide personalized learning roadmaps.
 
-## Run Locally
+## 💡 Problem Statement
 
-**Prerequisites:**  Node.js
+Traditional education systems mainly focus on academic marks and certificates. However, these indicators do not always reflect a student's actual skills, creativity, logical thinking, or problem-solving abilities.
 
+Many talented students struggle to identify their strengths and find the right direction for their careers.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 🎯 Our Solution
+
+SkillSight AI provides a platform where students can:
+
+- Discover their hidden skills and strengths.
+- Evaluate their abilities through assessments and practical challenges.
+-
