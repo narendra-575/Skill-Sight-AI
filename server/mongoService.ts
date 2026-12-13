@@ -1,10 +1,13 @@
 import crypto from 'crypto';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { MongoClient, type Db } from 'mongodb';
 
 const MAX_RECORDS_PER_USER = Math.max(5, Number(process.env.MAX_RECORDS_PER_USER) || 25);
-const FALLBACK_DB_PATH = path.resolve(process.cwd(), 'server/.local-fallback-db.json');
+const FALLBACK_DB_PATH = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'skillsight-fallback-db.json')
+  : path.resolve(process.cwd(), 'server/.local-fallback-db.json');
 
 export interface StoredUserRecord {
   uid: string;
