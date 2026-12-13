@@ -81,7 +81,12 @@ export async function initMongo(): Promise<{ connected: boolean; mode: 'mongodb'
   }
   mongoAttempted = true;
 
-  const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/skillsight';
+  const uri = process.env.MONGODB_URI || (!process.env.VERCEL ? 'mongodb://127.0.0.1:27017/skillsight' : '');
+  if (!uri) {
+    mongoConnected = false;
+    mongoDb = null;
+    return { connected: false, mode: 'local-fallback' };
+  }
   try {
     mongoClient = new MongoClient(uri, { serverSelectionTimeoutMS: 3000 });
     await mongoClient.connect();

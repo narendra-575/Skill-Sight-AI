@@ -3,7 +3,6 @@ import crypto from 'crypto';
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
-import { createServer as createViteServer } from 'vite';
 import {
   aiRateLimiter,
   signLocalJwt,
@@ -448,6 +447,7 @@ async function startServer() {
   const isProd = process.env.NODE_ENV === 'production' || process.argv.includes('--prod');
 
   if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
